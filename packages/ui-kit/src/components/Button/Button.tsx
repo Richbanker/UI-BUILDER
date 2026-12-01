@@ -78,10 +78,11 @@ export const Button: React.FC<ButtonProps> = ({
   children,
   isLoading,
   disabled,
+  type = 'button',
   ...props
 }) => {
   return (
-    <StyledButton disabled={disabled || isLoading} {...props}>
+    <StyledButton type={type} disabled={disabled || isLoading} {...props}>
       {isLoading ? 'Loading...' : children}
     </StyledButton>
   );
