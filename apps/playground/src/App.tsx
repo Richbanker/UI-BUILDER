@@ -20,7 +20,7 @@ export default function App() {
   const rows = useMemo(
     () =>
       data
-        .filter((row) => row.product.toLowerCase().includes(query.toLowerCase()))
+        .filter((row) => row.product.toLowerCase().includes(query.trim().toLowerCase()))
         .sort((a, b) => (descending ? b.revenue - a.revenue : a.revenue - b.revenue)),
     [query, descending],
   );
@@ -76,7 +76,7 @@ export default function App() {
               <span className="eyebrow">ПРЕДПРОСМОТР</span>
               <h2>Продукты</h2>
             </div>
-            <span>{rows.length} строк</span>
+            <span role="status">Строк: {rows.length}</span>
           </div>
 
           <div className="tableWrap">
@@ -90,6 +90,9 @@ export default function App() {
                 </tr>
               </thead>
               <tbody>
+                {rows.length === 0 && (
+                  <tr><td colSpan={1 + Object.values(visible).filter(Boolean).length}>Ничего не найдено</td></tr>
+                )}
                 {rows.map((row) => (
                   <tr key={row.id}>
                     <td><strong>{row.product}</strong></td>
