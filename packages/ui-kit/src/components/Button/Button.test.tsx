@@ -16,3 +16,34 @@ describe('Button form behavior', () => {
     expect(markup).toMatch(/<button[^>]*type="submit"/);
   });
 });
+
+describe('Button loading behavior', () => {
+  it('disables the button and exposes its busy state while loading', () => {
+    const markup = renderToStaticMarkup(<Button isLoading>Save</Button>);
+
+    expect(markup).toMatch(/<button[^>]*disabled/);
+    expect(markup).toMatch(/<button[^>]*aria-busy="true"/);
+    expect(markup).toContain('Loading...');
+  });
+
+  it('keeps an explicitly disabled button disabled when idle', () => {
+    const markup = renderToStaticMarkup(<Button disabled>Save</Button>);
+
+    expect(markup).toMatch(/<button[^>]*disabled/);
+    expect(markup).not.toContain('aria-busy="true"');
+    expect(markup).toContain('Save');
+  });
+
+  it('does not mark an ordinary idle button as busy or disabled', () => {
+    const markup = renderToStaticMarkup(<Button>Save</Button>);
+
+    expect(markup).not.toMatch(/<button[^>]*disabled/);
+    expect(markup).not.toContain('aria-busy="true"');
+  });
+
+  it('preserves an explicit busy state when isLoading is not set', () => {
+    const markup = renderToStaticMarkup(<Button aria-busy>Save</Button>);
+
+    expect(markup).toMatch(/<button[^>]*aria-busy="true"/);
+  });
+});
