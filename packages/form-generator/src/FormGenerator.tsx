@@ -25,7 +25,7 @@ export const FormGenerator: React.FC<FormGeneratorProps> = ({
   }, [formData, onChange]);
 
   const validateField = (field: FieldSchema, value: any): string | undefined => {
-    if (field.required && !value) {
+    if (field.required && (value === undefined || value === null || (typeof value === 'string' && !value.trim()) || (field.type === 'checkbox' && !value))) {
       return 'Это поле обязательно для заполнения';
     }
     if (!field.required && (value === undefined || value === null || value === '')) {
