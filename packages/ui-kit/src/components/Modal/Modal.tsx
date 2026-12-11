@@ -103,6 +103,7 @@ export const Modal: React.FC<ModalProps> = ({
   children,
   size = 'medium',
 }) => {
+  const titleId = React.useId();
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -126,10 +127,10 @@ export const Modal: React.FC<ModalProps> = ({
 
   return createPortal(
     <Overlay onClick={onClose}>
-      <ModalContainer size={size} onClick={(e) => e.stopPropagation()}>
+      <ModalContainer size={size} role="dialog" aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : 'Dialog'} onClick={(e) => e.stopPropagation()}>
         <Header>
-          {title && <Title>{title}</Title>}
-          <CloseButton onClick={onClose}>×</CloseButton>
+          {title && <Title id={titleId}>{title}</Title>}
+          <CloseButton type="button" aria-label="Close dialog" onClick={onClose}>×</CloseButton>
         </Header>
         <Content>{children}</Content>
       </ModalContainer>
