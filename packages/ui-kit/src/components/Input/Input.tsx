@@ -62,13 +62,15 @@ export const Input: React.FC<InputProps> = ({
 }) => {
   const generatedId = React.useId();
   const inputId = props.id ?? generatedId;
+  const descriptionId = `${generatedId}-description`;
+  const describedBy = [props['aria-describedby'], (error || helperText) ? descriptionId : undefined].filter(Boolean).join(' ') || undefined;
 
   return (
     <InputWrapper fullWidth={fullWidth}>
       {label && <Label htmlFor={inputId}>{label}</Label>}
-      <StyledInput hasError={!!error} {...props} id={inputId} />
+      <StyledInput hasError={!!error} {...props} id={inputId} aria-invalid={error ? true : props['aria-invalid']} aria-describedby={describedBy} />
       {(error || helperText) && (
-        <HelperText isError={!!error}>{error || helperText}</HelperText>
+        <HelperText id={descriptionId} isError={!!error}>{error || helperText}</HelperText>
       )}
     </InputWrapper>
   );
