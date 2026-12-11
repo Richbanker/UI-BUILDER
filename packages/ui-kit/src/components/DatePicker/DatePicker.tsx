@@ -125,9 +125,9 @@ export const DatePicker: React.FC<DatePickerProps> = ({
   error,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [currentDate, setCurrentDate] = useState(value || new Date());
+  const [currentDate, setCurrentDate] = useState(value && isValid(value) ? value : new Date());
   const [inputValue, setInputValue] = useState(
-    value ? format(value, dateFormat) : ''
+    value && isValid(value) ? format(value, dateFormat) : ''
   );
 
   useEffect(() => {
@@ -178,7 +178,7 @@ export const DatePicker: React.FC<DatePickerProps> = ({
     // Add days of the month
     for (let day = 1; day <= daysInMonth; day++) {
       const date = new Date(year, month, day);
-      const isSelected = value && format(value, 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd');
+      const isSelected = value && isValid(value) && format(value, 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd');
       const isToday = format(new Date(), 'yyyy-MM-dd') === format(date, 'yyyy-MM-dd');
 
       days.push(
