@@ -127,7 +127,8 @@ export function Table<T>({
 }: TableProps<T>) {
   const [localSortConfig, setLocalSortConfig] = useState<SortConfig | null>(null);
   const [localFilterConfig, setLocalFilterConfig] = useState<FilterConfig | null>(null);
-  const activeSortConfig = sortConfig ?? localSortConfig;
+  const activeSortConfig = sortConfig === undefined ? localSortConfig : sortConfig;
+  const activeFilterConfig = filterConfig === undefined ? localFilterConfig : filterConfig;
 
   const handleSort = (key: string) => {
     const newDirection = activeSortConfig?.key === key && activeSortConfig.direction === 'asc' ? 'desc' : 'asc';
@@ -145,7 +146,7 @@ export function Table<T>({
   const filteredData = useMemo(() => {
     let result = [...data];
 
-    const currentFilterConfig = filterConfig || localFilterConfig;
+    const currentFilterConfig = activeFilterConfig;
     if (currentFilterConfig) {
       result = result.filter(item => {
         const value = String(item[currentFilterConfig.key as keyof T]).toLowerCase();
@@ -153,7 +154,7 @@ export function Table<T>({
       });
     }
 
-    const currentSortConfig = sortConfig || localSortConfig;
+    const currentSortConfig = activeSortConfig;
     if (currentSortConfig) {
       result.sort((a, b) => {
         const aValue = a[currentSortConfig.key as keyof T];
@@ -172,7 +173,7 @@ export function Table<T>({
     }
 
     return result;
-  }, [data, sortConfig, filterConfig, localSortConfig, localFilterConfig]);
+  }, [data, activeSortConfig, activeFilterConfig]);
 
   const paginatedData = useMemo(() => {
     if (!paginationConfig) return filteredData;
@@ -212,6 +213,7 @@ export function Table<T>({
               <FilterInput
                 type="text"
                 placeholder={`Filter ${column.title}`}
+                value={activeFilterConfig?.key === column.key ? activeFilterConfig.value : ''}
                 onClick={e => e.stopPropagation()}
                 onChange={e => handleFilter(column.key, e.target.value)}
               />
