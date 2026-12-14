@@ -114,7 +114,7 @@ export const FormGenerator: React.FC<FormGeneratorProps> = ({
         return (
           <FormItem key={field.name} {...commonProps}>
             <select
-              value={formData[field.name] || ''}
+              value={formData[field.name] ?? ''}
               onChange={(e: React.ChangeEvent<HTMLSelectElement>) => handleChange(field, e.target.value)}
             >
               <option value="">Выберите {field.label}</option>
@@ -161,7 +161,7 @@ export const FormGenerator: React.FC<FormGeneratorProps> = ({
           <FormItem key={field.name} {...commonProps}>
             <Input
               type={field.type}
-              value={formData[field.name] || ''}
+              value={formData[field.name] ?? ''}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleChange(field, e.target.value)}
             />
           </FormItem>
