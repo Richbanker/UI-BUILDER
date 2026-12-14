@@ -85,7 +85,7 @@ export default function App() {
                 <tr>
                   <th>Продукт</th>
                   {visible.category && <th>Категория</th>}
-                  {visible.revenue && <th>Выручка</th>}
+                  {visible.revenue && <th aria-sort={descending ? 'descending' : 'ascending'}>Выручка</th>}
                   {visible.status && <th>Статус</th>}
                 </tr>
               </thead>
