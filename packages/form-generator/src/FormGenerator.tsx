@@ -43,8 +43,16 @@ export const FormGenerator: React.FC<FormGeneratorProps> = ({
         if (rule.type === 'maxLength' && typeof rule.value === 'number' && value.length > rule.value) {
           return rule.message || `Максимальная длина ${rule.value} символов`;
         }
-        if (rule.type === 'pattern' && typeof rule.value === 'string' && !new RegExp(rule.value).test(value)) {
-          return rule.message || 'Неверный формат';
+        if (rule.type === 'pattern' && typeof rule.value === 'string') {
+          let pattern: RegExp;
+          try {
+            pattern = new RegExp(rule.value);
+          } catch {
+            return 'Некорректное правило проверки формата';
+          }
+          if (!pattern.test(value)) {
+            return rule.message || 'Неверный формат';
+          }
         }
         if (rule.type === 'custom' && rule.validator && !rule.validator(value)) {
           return rule.message || 'Неверное значение';
