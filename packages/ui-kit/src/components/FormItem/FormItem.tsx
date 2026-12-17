@@ -1,5 +1,6 @@
 import React from 'react';
 import styled from '@emotion/styled';
+import { Input } from '../Input/Input';
 
 export interface FormItemProps {
   label?: string;
@@ -61,18 +62,23 @@ export const FormItem: React.FC<FormItemProps> = ({
   help,
   layout = 'vertical',
 }) => {
+  const generatedId = React.useId();
+  const child = React.isValidElement<{ id?: string }>(children) ? children : null;
+  const labelable = child && (child.type === Input || child.type === 'input' || child.type === 'select' || child.type === 'textarea');
+  const controlId = label && labelable ? child.props.id || generatedId : undefined;
+  const control = child && controlId ? React.cloneElement(child, { id: controlId }) : children;
   return (
     <FormItemWrapper layout={layout}>
       {label && (
         <LabelWrapper layout={layout}>
-          <Label>
+          <Label htmlFor={controlId}>
             {label}
             {required && <RequiredMark>*</RequiredMark>}
           </Label>
         </LabelWrapper>
       )}
       <ContentWrapper>
-        {children}
+        {control}
         {error && <ErrorMessage role="alert">{error}</ErrorMessage>}
         {help && !error && <HelpText>{help}</HelpText>}
       </ContentWrapper>
