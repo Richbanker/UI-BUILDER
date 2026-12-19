@@ -15,6 +15,10 @@ const StyledButton = styled.button<ButtonProps>`
   font-weight: 500;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
   
   ${({ variant = 'primary' }) => {
     switch (variant) {
